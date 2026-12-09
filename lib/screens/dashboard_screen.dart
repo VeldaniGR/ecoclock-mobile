@@ -5,6 +5,7 @@ import '../../models/api_models.dart';
 import '../../services/api_service.dart';
 import '../widgets/json_view.dart';
 import '../services/worker.dart';
+import '../services/auto_mode.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/level_card.dart';
 import '../widgets/impact_map_card.dart';
@@ -27,7 +28,11 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class _DashboardScreenState extends State<DashboardScreen>
+    with WidgetsBindingObserver {
+  late final AutoModeController _auto;
+  bool _isSubmittingTask = false;
+  int _autoSinceRefresh = 0;
   int _currentIndex = 0;
 
   UserResponse? _user;
@@ -47,7 +52,23 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _auto = AutoModeController(api: widget.api, onTaskDone: _onAutoTaskDone)
+      ..init();
     _loadAll();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _auto.dispose();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // El modo automático solo trabaja con la app en primer plano
+    _auto.setForeground(state == AppLifecycleState.resumed);
   }
 
   Future<void> _loadAll() async {
@@ -117,15 +138,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> _submitComputedTask() async {
-    if (_currentTask == null) return;
-
-    final output = computeTaskOutput(_currentTask!.payload);
+    if (_currentTask == null || _isSubmittingTask) return;
+    setState(() => _isSubmittingTask = true);
     final hexesBefore = _impact?.totalHexes ?? 0;
 
     try {
+      // El cálculo va dentro del try: si falla, se avisa en vez de no hacer nada
+      final stopwatch = Stopwatch()..start();
+      final output = computeTaskOutput(_currentTask!.payload);
+      stopwatch.stop();
       await widget.api.submitTask(
         taskId: _currentTask!.taskId,
         output: output,
+        computeTimeSec: stopwatch.elapsedMicroseconds / 1e6,
       );
       if (!mounted) return;
 
@@ -170,7 +195,113 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
       );
+    } finally {
+      if (mounted) setState(() => _isSubmittingTask = false);
     }
+  }
+
+  // ──────────────────────────────────────────────────────────────
+  // Modo automático
+  // ──────────────────────────────────────────────────────────────
+
+  Future<void> _startAuto() async {
+    // Se aprovecha la tarea ya asignada a este usuario para no dejarla sin enviar
+    _auto.start(firstTask: _currentTask);
+  }
+
+  Future<void> _stopAuto() async {
+    await _auto.stop();
+    if (!mounted) return;
+    // Si la tarea inicial no llegó a usarse, se conserva; si no, se pide una nueva
+    final unused = _auto.takeUnusedFirstTask();
+    await Future.wait([
+      _loadCredits(),
+      _loadExpedition(),
+      _loadImpact(),
+      if (unused == null) _loadTask(),
+    ]);
+  }
+
+  void _onAutoTaskDone() {
+    if (!mounted) return;
+    _autoSinceRefresh++;
+    if (_autoSinceRefresh >= 10) {
+      _autoSinceRefresh = 0;
+      _loadCredits();
+      _loadExpedition();
+      _loadImpact();
+    }
+  }
+
+  Widget _buildAutoModeCard(ThemeData theme, AppLocalizations l10n) {
+    final auto = _auto;
+    String? statusText;
+    switch (auto.status) {
+      case AutoModeStatus.running:
+        statusText = l10n.autoModeStatusRunning(auto.tasksDone);
+        break;
+      case AutoModeStatus.waiting:
+        statusText = l10n.autoModeStatusWaiting;
+        break;
+      case AutoModeStatus.stopped:
+        statusText = l10n.autoModeStatusStopped;
+        break;
+      case AutoModeStatus.off:
+        statusText = null;
+        break;
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: theme.colorScheme.primary.withValues(alpha: 0.35),
+        ),
+      ),
+      child: Column(
+        children: [
+          SwitchListTile(
+            title: Text(
+              l10n.autoModeTitle,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+            subtitle: Text(l10n.autoModeSubtitle),
+            value: auto.isActive,
+            onChanged: (on) => on ? _startAuto() : _stopAuto(),
+          ),
+          CheckboxListTile(
+            dense: true,
+            title: Text(l10n.autoModeOnlyCharging),
+            value: auto.onlyCharging,
+            onChanged: (v) => auto.setOnlyCharging(v ?? true),
+          ),
+          CheckboxListTile(
+            dense: true,
+            title: Text(l10n.autoModeOnlyWifi),
+            value: auto.onlyWifi,
+            onChanged: (v) => auto.setOnlyWifi(v ?? true),
+          ),
+          if (statusText != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(statusText, style: theme.textTheme.bodyMedium),
+                  if (auto.lastError != null)
+                    Text(
+                      auto.lastError!,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _loadExpedition() async {
@@ -729,13 +860,19 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     final task = _currentTask!;
 
-    return SafeArea(
+    return ListenableBuilder(
+      listenable: _auto,
+      builder: (context, _) => SafeArea(
       top: false,
-      child: Padding(
-        padding: const EdgeInsets.all(24),
+      // Toda la pestaña se desplaza: el botón de enviar ya no queda tapado
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            _buildAutoModeCard(theme, l10n),
+            const SizedBox(height: 16),
+            if (!_auto.isActive)
             Row(
               children: [
                 Expanded(
@@ -796,26 +933,44 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
-            Text(
-              l10n.taskPayload,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            JsonView(json: task.payload),
-            const SizedBox(height: 24),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: FilledButton.icon(
-                icon: const Icon(Icons.send),
-                label: Text(l10n.computeAndSubmit),
-                onPressed: _submitComputedTask,
+            if (!_auto.isActive) ...[
+              const SizedBox(height: 24),
+              Text(
+                l10n.taskPayload,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
-            ),
+              const SizedBox(height: 8),
+              // El cuadro del payload tiene altura máxima y su propio desplazamiento
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 220),
+                child: SingleChildScrollView(
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: JsonView(json: task.payload),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: FilledButton.icon(
+                  icon: _isSubmittingTask
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.send),
+                  label: Text(l10n.computeAndSubmit),
+                  onPressed: _isSubmittingTask ? null : _submitComputedTask,
+                ),
+              ),
+            ],
           ],
         ),
       ),
+    ),
     );
   }
 
