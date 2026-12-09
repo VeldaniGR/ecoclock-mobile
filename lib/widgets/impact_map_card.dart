@@ -108,6 +108,8 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
         return const Color(0xFFFFB300);
       case 'forest':
         return const Color(0xFF4CAF50);
+      case 'mushroom':
+        return const Color(0xFFC47A3A);
       default:
         return const Color(0xFF5B9EA6);
     }
@@ -145,7 +147,8 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
     final data = _scopeData[widget.scope];
     if (data == null) return const <String, _Cell>{};
     return {
-      for (final h in data.hexes) h.hexCode.toUpperCase(): _Cell(h.color, h.count),
+      for (final h in data.hexes)
+        h.hexCode.toUpperCase(): _Cell(h.color, h.count),
     };
   }
 
@@ -261,7 +264,8 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: theme.colorScheme.primary.withValues(alpha: 0.35),
@@ -374,10 +378,10 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
                               : (details) {
                                   final code = _hexAt(details.localPosition);
                                   setState(() {
-                                    _selectedCode =
-                                        (code != null && cells.containsKey(code))
-                                            ? code
-                                            : null;
+                                    _selectedCode = (code != null &&
+                                            cells.containsKey(code))
+                                        ? code
+                                        : null;
                                   });
                                 },
                           child: CustomPaint(
