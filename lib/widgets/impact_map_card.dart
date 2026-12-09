@@ -132,7 +132,7 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
   }
 
   double get _gridH {
-    final vert = hexR * 1.5;
+    const vert = hexR * 1.5;
     return (rows - 1) * vert + 2 * hexR + 24;
   }
 
@@ -180,9 +180,9 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
     if (parsed == null) return;
     final (col, row) = parsed;
     final horiz = hexR * math.sqrt(3);
-    final vert = hexR * 1.5;
-    final ox = 12.0 + hexR;
-    final oy = 12.0 + hexR;
+    const vert = hexR * 1.5;
+    const ox = 12.0 + hexR;
+    const oy = 12.0 + hexR;
     final offsetX = (row.isOdd) ? horiz / 2 : 0.0;
     final cx = ox + col * horiz + offsetX;
     final cy = oy + row * vert;
@@ -200,9 +200,9 @@ class _ImpactMapCardState extends State<ImpactMapCard> {
   /// Código del hexágono bajo un punto (coordenadas de la rejilla), o null.
   String? _hexAt(Offset p) {
     final horiz = hexR * math.sqrt(3);
-    final vert = hexR * 1.5;
-    final ox = 12.0 + hexR;
-    final oy = 12.0 + hexR;
+    const vert = hexR * 1.5;
+    const ox = 12.0 + hexR;
+    const oy = 12.0 + hexR;
     String? best;
     var bestD = math.pow(hexR * 0.9, 2).toDouble();
     for (var row = 0; row < rows; row++) {

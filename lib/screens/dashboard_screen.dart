@@ -45,6 +45,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   String? _taskError;
   Map<String, dynamic>? _expedition;
   MeImpact? _impact;
+  static const bool _navigatorEnvelopeEnabled = false;
   NavigatorEnvelope? _envelope;
   bool _loadingImpact = true;
   ImpactScope _impactScope = ImpactScope.me;
@@ -79,7 +80,7 @@ class _DashboardScreenState extends State<DashboardScreen>
       _loadMyNode(),
       _loadExpedition(),
       _loadImpact(),
-      _loadEnvelope(),
+      if (_navigatorEnvelopeEnabled) _loadEnvelope(),
     ]);
   }
 
@@ -162,7 +163,7 @@ class _DashboardScreenState extends State<DashboardScreen>
         _loadTask(),
         _loadExpedition(),
         _loadImpact(),
-        _loadEnvelope(),
+        if (_navigatorEnvelopeEnabled) _loadEnvelope(),
       ]);
       if (!mounted) return;
 
@@ -253,7 +254,8 @@ class _DashboardScreenState extends State<DashboardScreen>
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: theme.colorScheme.primary.withValues(alpha: 0.35),
@@ -473,8 +475,8 @@ class _DashboardScreenState extends State<DashboardScreen>
               const SizedBox(height: 16),
             ],
 
-            // Sobre de navegante
-            _buildNavigatorBanner(theme),
+            // Sobre de navegante (desactivado hasta la próxima campaña)
+            if (_navigatorEnvelopeEnabled) _buildNavigatorBanner(theme),
 
             // Mapa (uno solo)
             ImpactMapCard(
@@ -482,7 +484,7 @@ class _DashboardScreenState extends State<DashboardScreen>
               loading: _loadingImpact,
               scope: _impactScope,
               onScopeChanged: (s) => setState(() => _impactScope = s),
-              api: widget.api,   // el mismo EcoClockApi que ya usa esa pantalla
+              api: widget.api, // el mismo EcoClockApi que ya usa esa pantalla
             ),
             const SizedBox(height: 16),
 
@@ -513,7 +515,7 @@ class _DashboardScreenState extends State<DashboardScreen>
   }
 
   /// Icono de la tarjeta de expedición según slug / reward_frame / nombre.
-    String _expeditionEmoji(Map<String, dynamic> e) {
+  String _expeditionEmoji(Map<String, dynamic> e) {
     final slug = (e['slug'] ?? '').toString().toLowerCase();
     final frame = (e['reward_frame'] ?? '').toString().toLowerCase();
     final name = (e['name'] ?? '').toString().toLowerCase();
@@ -576,7 +578,8 @@ class _DashboardScreenState extends State<DashboardScreen>
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: theme.colorScheme.primary.withValues(alpha: 0.35),
@@ -776,7 +779,8 @@ class _DashboardScreenState extends State<DashboardScreen>
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
+        color:
+            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(
           color: theme.colorScheme.primary.withValues(alpha: 0.3),
@@ -863,114 +867,115 @@ class _DashboardScreenState extends State<DashboardScreen>
     return ListenableBuilder(
       listenable: _auto,
       builder: (context, _) => SafeArea(
-      top: false,
-      // Toda la pestaña se desplaza: el botón de enviar ya no queda tapado
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _buildAutoModeCard(theme, l10n),
-            const SizedBox(height: 16),
-            if (!_auto.isActive)
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.newTask(task.taskType),
-                        style: theme.textTheme.titleLarge?.copyWith(
+        top: false,
+        // Toda la pestaña se desplaza: el botón de enviar ya no queda tapado
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _buildAutoModeCard(theme, l10n),
+              const SizedBox(height: 16),
+              if (!_auto.isActive)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.newTask(task.taskType),
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.taskId('${task.taskId}'),
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: Text(
+                        task.taskType.toUpperCase(),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: theme.colorScheme.onPrimaryContainer,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l10n.taskId('${task.taskId}'),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(16),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildStatChip(
+                      theme,
+                      label: l10n.manualTasks,
+                      value: '${_credits?.manualCount ?? 0}',
+                      icon: Icons.touch_app_outlined,
+                    ),
                   ),
-                  child: Text(
-                    task.taskType.toUpperCase(),
-                    style: theme.textTheme.labelLarge?.copyWith(
-                      color: theme.colorScheme.onPrimaryContainer,
-                      fontWeight: FontWeight.w600,
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _buildStatChip(
+                      theme,
+                      label: l10n.autoTasks,
+                      value: '${_credits?.autoCount ?? 0}',
+                      icon: Icons.autorenew,
+                    ),
+                  ),
+                ],
+              ),
+              if (!_auto.isActive) ...[
+                const SizedBox(height: 24),
+                Text(
+                  l10n.taskPayload,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                // El cuadro del payload tiene altura máxima y su propio desplazamiento
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxHeight: 220),
+                  child: SingleChildScrollView(
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: JsonView(json: task.payload),
                     ),
                   ),
                 ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _buildStatChip(
-                    theme,
-                    label: l10n.manualTasks,
-                    value: '${_credits?.manualCount ?? 0}',
-                    icon: Icons.touch_app_outlined,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _buildStatChip(
-                    theme,
-                    label: l10n.autoTasks,
-                    value: '${_credits?.autoCount ?? 0}',
-                    icon: Icons.autorenew,
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: FilledButton.icon(
+                    icon: _isSubmittingTask
+                        ? const SizedBox(
+                            width: 18,
+                            height: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.send),
+                    label: Text(l10n.computeAndSubmit),
+                    onPressed: _isSubmittingTask ? null : _submitComputedTask,
                   ),
                 ),
               ],
-            ),
-            if (!_auto.isActive) ...[
-              const SizedBox(height: 24),
-              Text(
-                l10n.taskPayload,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              // El cuadro del payload tiene altura máxima y su propio desplazamiento
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxHeight: 220),
-                child: SingleChildScrollView(
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: JsonView(json: task.payload),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 48,
-                child: FilledButton.icon(
-                  icon: _isSubmittingTask
-                      ? const SizedBox(
-                          width: 18,
-                          height: 18,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.send),
-                  label: Text(l10n.computeAndSubmit),
-                  onPressed: _isSubmittingTask ? null : _submitComputedTask,
-                ),
-              ),
             ],
-          ],
+          ),
         ),
       ),
-    ),
     );
   }
 
@@ -991,7 +996,8 @@ class _DashboardScreenState extends State<DashboardScreen>
           children: [
             Icon(icon, size: 64, color: color),
             const SizedBox(height: 16),
-            Text(message, textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
+            Text(message,
+                textAlign: TextAlign.center, style: theme.textTheme.bodyLarge),
             const SizedBox(height: 24),
             FilledButton.icon(
               icon: const Icon(Icons.refresh),
@@ -1087,7 +1093,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.star_border, size: 64, color: theme.colorScheme.outline),
+                      Icon(Icons.star_border,
+                          size: 64, color: theme.colorScheme.outline),
                       const SizedBox(height: 16),
                       Text(
                         l10n.noRecentActivity,
@@ -1108,7 +1115,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                 itemBuilder: (context, index) {
                   final entry = recent[index];
                   final amountNum = entry['amount'];
-                  final amount = (amountNum is num) ? amountNum.toDouble() : 0.0;
+                  final amount =
+                      (amountNum is num) ? amountNum.toDouble() : 0.0;
                   final taskId = entry['task_id']?.toString() ?? '—';
                   final grantedAt = entry['granted_at']?.toString() ?? '';
 
@@ -1116,7 +1124,8 @@ class _DashboardScreenState extends State<DashboardScreen>
                     contentPadding: EdgeInsets.zero,
                     leading: CircleAvatar(
                       backgroundColor: Colors.amber.withValues(alpha: 0.2),
-                      child: const Icon(Icons.star, color: Colors.amber, size: 20),
+                      child:
+                          const Icon(Icons.star, color: Colors.amber, size: 20),
                     ),
                     title: Text(
                       l10n.creditEntry(_formatCredits(amount), taskId),
@@ -1138,7 +1147,8 @@ class _DashboardScreenState extends State<DashboardScreen>
     final week = c?.creditsThisWeek ?? 0;
     final tasks = c?.tasksDone ?? 0;
 
-    final weekLabel = week >= 100 ? week.round().toString() : _formatCredits(week);
+    final weekLabel =
+        week >= 100 ? week.round().toString() : _formatCredits(week);
 
     return Column(
       children: [

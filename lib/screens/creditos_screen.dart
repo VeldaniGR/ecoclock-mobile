@@ -22,13 +22,13 @@ class CreditosScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // === Datos de ejemplo (sustituye por los tuyos reales) ===
-    final String nivelActual = 'Sensor';
-    final double progreso = 0.65;
-    final String siguienteNivel = 'Centinela';
-    final int racha = 4;
-    final int semana = 6676;
-    final int tareasTotales = 7035;
-    final double totalCreditos = 7117.704;
+    const String nivelActual = 'Sensor';
+    const double progreso = 0.65;
+    const String siguienteNivel = 'Centinela';
+    const int racha = 4;
+    const int semana = 6676;
+    const int tareasTotales = 7035;
+    const double totalCreditos = 7117.704;
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A1A0A),
