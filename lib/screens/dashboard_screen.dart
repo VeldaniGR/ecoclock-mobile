@@ -13,6 +13,7 @@ import '../l10n/app_localizations.dart';
 import 'donar_screen.dart';
 import 'nodo_screen.dart';
 import 'settings_screen.dart';
+import '../widgets/sonar_view.dart';
 
 class DashboardScreen extends StatefulWidget {
   final EcoClockApi api;
@@ -938,6 +939,11 @@ class _DashboardScreenState extends State<DashboardScreen>
                   ),
                 ],
               ),
+              // ← cierre de la Row de _buildStatChip (ya existe)
+              if (_auto.isActive) ...[
+                const SizedBox(height: 16),
+                SonarView(active: _auto.status == AutoModeStatus.running),
+              ],
               if (!_auto.isActive) ...[
                 const SizedBox(height: 24),
                 Text(
