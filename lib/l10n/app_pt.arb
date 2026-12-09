@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Você ainda não pertence a nenhum nó. Entre em um para ver o mapa dele.",
   "impactScopeError": "Não foi possível carregar o mapa. Tente novamente.",
-  "impactRetry": "Tentar novamente"
+  "impactRetry": "Tentar novamente",
+  "autoModeTitle": "Modo automático",
+  "autoModeSubtitle": "Calcula tarefas uma após a outra enquanto o app está aberto e mantém a tela ligada.",
+  "autoModeOnlyCharging": "Somente durante o carregamento",
+  "autoModeOnlyWifi": "Somente com Wi-Fi",
+  "autoModeStatusRunning": "Em execução · {count} tarefas nesta sessão",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Aguardando carregador ou Wi-Fi…",
+  "autoModeStatusStopped": "Parado após erros repetidos. Verifique sua conexão e tente novamente."
 }

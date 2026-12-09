@@ -223,5 +223,17 @@
   },
   "impactNoNode": "You don't belong to a node yet. Join one to see its map.",
   "impactScopeError": "Couldn't load the map. Try again.",
-  "impactRetry": "Retry"
+  "impactRetry": "Retry",
+  "autoModeTitle": "Automatic mode",
+  "autoModeSubtitle": "Calculates tasks one after another while the app is open and keeps the screen on.",
+  "autoModeOnlyCharging": "Only while charging",
+  "autoModeOnlyWifi": "Only on Wi-Fi",
+  "autoModeStatusRunning": "Running · {count} tasks this session",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Waiting for charger or Wi-Fi…",
+  "autoModeStatusStopped": "Stopped after repeated errors. Check your connection and try again."
 }

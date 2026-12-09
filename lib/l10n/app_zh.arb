@@ -256,5 +256,17 @@
   },
   "impactNoNode": "你还没有加入任何节点。加入一个节点即可查看它的地图。",
   "impactScopeError": "无法加载地图，请重试。",
-  "impactRetry": "重试"
+  "impactRetry": "重试",
+  "autoModeTitle": "自动模式",
+  "autoModeSubtitle": "应用打开时依次计算任务，并保持屏幕常亮。",
+  "autoModeOnlyCharging": "仅在充电时",
+  "autoModeOnlyWifi": "仅使用 Wi-Fi",
+  "autoModeStatusRunning": "运行中 · 本次已完成 {count} 个任务",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "正在等待充电器或 Wi-Fi…",
+  "autoModeStatusStopped": "多次出错后已停止。请检查网络连接后重试。"
 }

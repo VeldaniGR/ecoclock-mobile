@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Non appartieni ancora a nessun nodo. Unisciti a uno per vederne la mappa.",
   "impactScopeError": "Impossibile caricare la mappa. Riprova.",
-  "impactRetry": "Riprova"
+  "impactRetry": "Riprova",
+  "autoModeTitle": "Modalità automatica",
+  "autoModeSubtitle": "Calcola le attività una dopo l’altra mentre l’app è aperta e mantiene lo schermo acceso.",
+  "autoModeOnlyCharging": "Solo in carica",
+  "autoModeOnlyWifi": "Solo con Wi-Fi",
+  "autoModeStatusRunning": "In corso · {count} attività in questa sessione",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "In attesa di caricabatterie o Wi-Fi…",
+  "autoModeStatusStopped": "Interrotto dopo errori ripetuti. Controlla la connessione e riprova."
 }

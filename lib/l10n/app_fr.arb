@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Vous n'appartenez à aucun nœud pour le moment. Rejoignez-en un pour voir sa carte.",
   "impactScopeError": "Impossible de charger la carte. Réessayez.",
-  "impactRetry": "Réessayer"
+  "impactRetry": "Réessayer",
+  "autoModeTitle": "Mode automatique",
+  "autoModeSubtitle": "Calcule les tâches l’une après l’autre tant que l’application est ouverte et garde l’écran allumé.",
+  "autoModeOnlyCharging": "Seulement pendant la charge",
+  "autoModeOnlyWifi": "Seulement en Wi-Fi",
+  "autoModeStatusRunning": "En cours · {count} tâches cette session",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "En attente du chargeur ou du Wi-Fi…",
+  "autoModeStatusStopped": "Arrêté après des erreurs répétées. Vérifiez votre connexion et réessayez."
 }

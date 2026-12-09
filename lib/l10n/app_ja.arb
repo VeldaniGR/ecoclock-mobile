@@ -256,5 +256,17 @@
   },
   "impactNoNode": "まだどのノードにも所属していません。ノードに参加すると、そのマップを見られます。",
   "impactScopeError": "マップを読み込めませんでした。もう一度お試しください。",
-  "impactRetry": "再試行"
+  "impactRetry": "再試行",
+  "autoModeTitle": "自動モード",
+  "autoModeSubtitle": "アプリを開いている間、タスクを順番に計算し、画面をオンに保ちます。",
+  "autoModeOnlyCharging": "充電中のみ",
+  "autoModeOnlyWifi": "Wi-Fi 接続時のみ",
+  "autoModeStatusRunning": "実行中 · このセッションで {count} 件のタスク",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "充電器または Wi-Fi を待っています…",
+  "autoModeStatusStopped": "エラーが続いたため停止しました。接続を確認してもう一度お試しください。"
 }

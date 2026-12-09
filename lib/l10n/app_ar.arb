@@ -256,5 +256,17 @@
   },
   "impactNoNode": "أنت لا تنتمي إلى أي عقدة بعد. انضم إلى عقدة لعرض خريطتها.",
   "impactScopeError": "تعذّر تحميل الخريطة. حاول مرة أخرى.",
-  "impactRetry": "إعادة المحاولة"
+  "impactRetry": "إعادة المحاولة",
+  "autoModeTitle": "الوضع التلقائي",
+  "autoModeSubtitle": "يحسب المهام واحدة تلو الأخرى أثناء فتح التطبيق ويُبقي الشاشة مضاءة.",
+  "autoModeOnlyCharging": "أثناء الشحن فقط",
+  "autoModeOnlyWifi": "عبر Wi-Fi فقط",
+  "autoModeStatusRunning": "قيد التشغيل · {count} مهمة في هذه الجلسة",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "في انتظار الشاحن أو Wi-Fi…",
+  "autoModeStatusStopped": "توقّف بعد أخطاء متكررة. تحقّق من اتصالك وحاول مرة أخرى."
 }

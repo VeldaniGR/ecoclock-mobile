@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Encara no pertanys a cap node. Uneix-te a un per veure'n el mapa.",
   "impactScopeError": "No s'ha pogut carregar el mapa. Torna-ho a provar.",
-  "impactRetry": "Reintenta"
+  "impactRetry": "Reintenta",
+  "autoModeTitle": "Mode automàtic",
+  "autoModeSubtitle": "Calcula tasques una darrere l’altra mentre l’app és oberta i manté la pantalla encesa.",
+  "autoModeOnlyCharging": "Només mentre es carrega",
+  "autoModeOnlyWifi": "Només amb Wi-Fi",
+  "autoModeStatusRunning": "En marxa · {count} tasques en aquesta sessió",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Esperant carregador o Wi-Fi…",
+  "autoModeStatusStopped": "Aturat després de diversos errors seguits. Comprova la connexió i torna-ho a provar."
 }

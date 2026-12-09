@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Вы пока не состоите ни в одном узле. Присоединяйтесь к узлу, чтобы увидеть его карту.",
   "impactScopeError": "Не удалось загрузить карту. Попробуйте снова.",
-  "impactRetry": "Повторить"
+  "impactRetry": "Повторить",
+  "autoModeTitle": "Автоматический режим",
+  "autoModeSubtitle": "Вычисляет задачи одну за другой, пока приложение открыто, и не гасит экран.",
+  "autoModeOnlyCharging": "Только во время зарядки",
+  "autoModeOnlyWifi": "Только через Wi-Fi",
+  "autoModeStatusRunning": "Работает · задач за сессию: {count}",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Ожидание зарядки или Wi-Fi…",
+  "autoModeStatusStopped": "Остановлено после повторяющихся ошибок. Проверьте подключение и повторите попытку."
 }

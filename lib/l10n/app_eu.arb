@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Oraindik ez zara inongo nodotakoa. Batu nodo batera bere mapa ikusteko.",
   "impactScopeError": "Ezin izan da mapa kargatu. Saiatu berriro.",
-  "impactRetry": "Saiatu berriro"
+  "impactRetry": "Saiatu berriro",
+  "autoModeTitle": "Modu automatikoa",
+  "autoModeSubtitle": "Zereginak banan-banan kalkulatzen ditu aplikazioa irekita dagoen bitartean eta pantaila piztuta mantentzen du.",
+  "autoModeOnlyCharging": "Kargatzen ari denean soilik",
+  "autoModeOnlyWifi": "Wi-Fi bidez soilik",
+  "autoModeStatusRunning": "Martxan · {count} zeregin saio honetan",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Kargagailuaren edo Wi-Fi-aren zain…",
+  "autoModeStatusStopped": "Errore segidaren ondoren gelditu da. Egiaztatu konexioa eta saiatu berriro."
 }

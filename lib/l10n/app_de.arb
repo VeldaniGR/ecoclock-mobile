@@ -256,5 +256,17 @@
   },
   "impactNoNode": "Du gehörst noch keinem Knoten an. Tritt einem bei, um seine Karte zu sehen.",
   "impactScopeError": "Die Karte konnte nicht geladen werden. Versuche es erneut.",
-  "impactRetry": "Erneut versuchen"
+  "impactRetry": "Erneut versuchen",
+  "autoModeTitle": "Automatikmodus",
+  "autoModeSubtitle": "Berechnet Aufgaben nacheinander, solange die App geöffnet ist, und lässt den Bildschirm an.",
+  "autoModeOnlyCharging": "Nur beim Laden",
+  "autoModeOnlyWifi": "Nur über WLAN",
+  "autoModeStatusRunning": "Läuft · {count} Aufgaben in dieser Sitzung",
+  "@autoModeStatusRunning": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "autoModeStatusWaiting": "Warte auf Ladegerät oder WLAN…",
+  "autoModeStatusStopped": "Nach wiederholten Fehlern angehalten. Prüfe deine Verbindung und versuche es erneut."
 }
