@@ -942,7 +942,14 @@ class _DashboardScreenState extends State<DashboardScreen>
               // ← cierre de la Row de _buildStatChip (ya existe)
               if (_auto.isActive) ...[
                 const SizedBox(height: 16),
-                SonarView(active: _auto.status == AutoModeStatus.running),
+                SonarView(
+                  active: _auto.status == AutoModeStatus.running,
+                  tasksDone: _auto.tasksDone,
+                  title: _auto.status == AutoModeStatus.running &&
+                          _auto.currentTask != null
+                      ? '#${_auto.currentTask!.taskId} · ${_auto.currentTask!.taskType}'
+                      : null,
+                ),
               ],
               if (!_auto.isActive) ...[
                 const SizedBox(height: 24),

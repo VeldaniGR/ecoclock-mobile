@@ -1,16 +1,31 @@
 // Miniatura de radar/sónar para el modo automático de la APK.
 // Es el equivalente en Flutter del SonarWidget de la GUI (PyQt6), con la misma
 // paleta Eco'clock: fondo tierra oscura, anillos y barrido verde hoja, pulso oro.
+//
+// La aguja da aproximadamente una vuelta por tarea enviada: la velocidad se
+// ajusta sola al ritmo real de validación (se mide entre tarea y tarea).
 
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 class SonarView extends StatefulWidget {
-  const SonarView({super.key, required this.active, this.height = 120});
+  const SonarView({
+    super.key,
+    required this.active,
+    required this.tasksDone,
+    this.title,
+    this.height = 120,
+  });
 
   /// true: el radar gira y pulsa. false: se queda quieto y atenuado.
   final bool active;
+
+  /// Tareas enviadas en esta sesión. Cada incremento recalcula la velocidad.
+  final int tasksDone;
+
+  /// Texto pequeño con la tarea en curso (null = no se muestra).
+  final String? title;
   final double height;
 
   @override
@@ -19,26 +34,59 @@ class SonarView extends StatefulWidget {
 
 class _SonarViewState extends State<SonarView>
     with SingleTickerProviderStateMixin {
-  // Una vuelta de barrido (la GUI da 3,5° cada 33 ms, unos 3,4 s por vuelta).
+  // Duración de una vuelta mientras aún no hay medidas, y límites razonables.
+  static const int _defaultLapMs = 3400;
+  static const int _minLapMs = 1500;
+  static const int _maxLapMs = 8000;
+
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3400),
+    duration: const Duration(milliseconds: _defaultLapMs),
   );
+
+  int _lapMs = _defaultLapMs;
+  DateTime? _lastTaskAt;
 
   @override
   void initState() {
     super.initState();
-    if (widget.active) _controller.repeat();
+    if (widget.active) _start();
   }
 
   @override
   void didUpdateWidget(covariant SonarView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.active && !_controller.isAnimating) {
-      _controller.repeat();
-    } else if (!widget.active && _controller.isAnimating) {
-      _controller.stop();
+    if (widget.active && !oldWidget.active) {
+      _start();
+    } else if (!widget.active && oldWidget.active) {
+      _stop();
     }
+    if (widget.active && widget.tasksDone > oldWidget.tasksDone) {
+      _onTaskDone();
+    }
+  }
+
+  void _start() {
+    _lastTaskAt = DateTime.now();
+    _controller.repeat(period: Duration(milliseconds: _lapMs));
+  }
+
+  void _stop() {
+    _controller.stop();
+    _lastTaskAt = null;
+  }
+
+  /// Ajusta la velocidad al tiempo real entre dos tareas (media con la anterior
+  /// para suavizar). La aguja sigue desde donde estaba, sin saltos.
+  void _onTaskDone() {
+    final now = DateTime.now();
+    final last = _lastTaskAt;
+    _lastTaskAt = now;
+    if (last == null) return;
+    final measured =
+        now.difference(last).inMilliseconds.clamp(_minLapMs, _maxLapMs).toInt();
+    _lapMs = ((_lapMs + measured) / 2).round();
+    _controller.repeat(period: Duration(milliseconds: _lapMs));
   }
 
   @override
@@ -58,8 +106,30 @@ class _SonarViewState extends State<SonarView>
           child: SizedBox(
             height: widget.height,
             width: double.infinity,
-            child: RepaintBoundary(
-              child: CustomPaint(painter: _SonarPainter(_controller)),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: CustomPaint(painter: _SonarPainter(_controller)),
+                  ),
+                ),
+                if (widget.title != null)
+                  Positioned(
+                    left: 12,
+                    right: 12,
+                    top: 8,
+                    child: Text(
+                      widget.title!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Color(0xFFE8DCC3),
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
@@ -81,8 +151,8 @@ class _SonarPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final t = progress.value;
     final angle = t * 2 * math.pi;
-    // El pulso da 4 ciclos por vuelta de barrido, así el bucle es continuo.
-    final pulse = (t * 4) % 1.0;
+    // Un pulso por vuelta, es decir, uno por tarea enviada.
+    final pulse = t;
 
     final center = Offset(size.width / 2, size.height / 2);
     final radius = math.min(size.width, size.height) * 0.42;

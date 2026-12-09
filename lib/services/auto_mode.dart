@@ -51,12 +51,14 @@ class AutoModeController extends ChangeNotifier {
   int _tasksDone = 0;
   String? _lastError;
   TaskNextResponse? _first;
+  TaskNextResponse? _currentTask;
   Future<void>? _loop;
 
   bool get onlyCharging => _onlyCharging;
   bool get onlyWifi => _onlyWifi;
   bool get isActive => _enabled;
   AutoModeStatus get status => _status;
+  TaskNextResponse? get currentTask => _currentTask;
   int get tasksDone => _tasksDone;
   String? get lastError => _lastError;
 
@@ -136,6 +138,8 @@ class AutoModeController extends ChangeNotifier {
         try {
           final task = _first ?? await api.getNextTask();
           _first = null;
+          _currentTask = task;
+          _notify();
 
           final stopwatch = Stopwatch()..start();
           final output = computeTaskOutput(task.payload);
@@ -169,6 +173,7 @@ class AutoModeController extends ChangeNotifier {
         }
       }
     } finally {
+      _currentTask = null;
       await _keepAwake(false);
     }
   }
