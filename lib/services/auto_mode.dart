@@ -142,7 +142,7 @@ class AutoModeController extends ChangeNotifier {
           _notify();
 
           final stopwatch = Stopwatch()..start();
-          final output = computeTaskOutput(task.payload);
+          final output = await computeTaskOutput(task.payload);
           stopwatch.stop();
 
           await api.submitTask(

@@ -147,7 +147,7 @@ class _DashboardScreenState extends State<DashboardScreen>
     try {
       // El cálculo va dentro del try: si falla, se avisa en vez de no hacer nada
       final stopwatch = Stopwatch()..start();
-      final output = computeTaskOutput(_currentTask!.payload);
+      final output = await computeTaskOutput(_currentTask!.payload);
       stopwatch.stop();
       await widget.api.submitTask(
         taskId: _currentTask!.taskId,
