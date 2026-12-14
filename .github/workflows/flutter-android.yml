@@ -7,6 +7,9 @@ on:
     branches: [main]
   workflow_dispatch:  # botón manual en Actions
 
+permissions:
+  contents: write
+
 jobs:
   build-android:
     name: Build Android (${{ matrix.build-type }})
@@ -69,6 +72,15 @@ jobs:
           name: ecoclock-mobile-${{ matrix.build-type }}-apk
           path: build/app/outputs/flutter-apk/*.apk
           retention-days: 30
+
+      - name: Publicar APK en la release "latest"
+        if: matrix.build-type == 'release' && github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Última APK
+          prerelease: true
+          files: build/app/outputs/flutter-apk/*.apk
 
   # Opcional: build App Bundle para Play Store
   build-aab:
