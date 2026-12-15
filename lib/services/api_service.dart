@@ -300,7 +300,7 @@ class EcoClockApi {
   Future<TaskNextResponse> getNextTask() async {
     final response = await _authenticatedRequest(
       () => http.get(
-        Uri.parse('$baseUrl/tasks/next'),
+        Uri.parse('$baseUrl/tasks/next?types=biodiversity,ndvi'),
         headers: _headers,
       ),
     );

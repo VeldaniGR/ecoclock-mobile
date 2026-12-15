@@ -485,4 +485,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get impactRetry => '重试';
+
+  @override
+  String get autoModeTitle => '自动模式';
+
+  @override
+  String get autoModeSubtitle => '应用打开时依次计算任务，并保持屏幕常亮。';
+
+  @override
+  String get autoModeOnlyCharging => '仅在充电时';
+
+  @override
+  String get autoModeOnlyWifi => '仅使用 Wi-Fi';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return '运行中 · 本次已完成 $count 个任务';
+  }
+
+  @override
+  String get autoModeStatusWaiting => '正在等待充电器或 Wi-Fi…';
+
+  @override
+  String get autoModeStatusStopped => '多次出错后已停止。请检查网络连接后重试。';
 }

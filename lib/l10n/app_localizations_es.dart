@@ -494,4 +494,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get impactRetry => 'Reintentar';
+
+  @override
+  String get autoModeTitle => 'Modo automático';
+
+  @override
+  String get autoModeSubtitle =>
+      'Calcula tareas una tras otra mientras la app está abierta y mantiene la pantalla encendida.';
+
+  @override
+  String get autoModeOnlyCharging => 'Solo mientras se carga';
+
+  @override
+  String get autoModeOnlyWifi => 'Solo con Wi-Fi';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return 'En marcha · $count tareas en esta sesión';
+  }
+
+  @override
+  String get autoModeStatusWaiting => 'Esperando cargador o Wi-Fi…';
+
+  @override
+  String get autoModeStatusStopped =>
+      'Detenido tras varios errores seguidos. Revisa tu conexión e inténtalo de nuevo.';
 }

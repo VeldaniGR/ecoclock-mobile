@@ -495,4 +495,29 @@ class AppLocalizationsEu extends AppLocalizations {
 
   @override
   String get impactRetry => 'Saiatu berriro';
+
+  @override
+  String get autoModeTitle => 'Modu automatikoa';
+
+  @override
+  String get autoModeSubtitle =>
+      'Zereginak banan-banan kalkulatzen ditu aplikazioa irekita dagoen bitartean eta pantaila piztuta mantentzen du.';
+
+  @override
+  String get autoModeOnlyCharging => 'Kargatzen ari denean soilik';
+
+  @override
+  String get autoModeOnlyWifi => 'Wi-Fi bidez soilik';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return 'Martxan · $count zeregin saio honetan';
+  }
+
+  @override
+  String get autoModeStatusWaiting => 'Kargagailuaren edo Wi-Fi-aren zain…';
+
+  @override
+  String get autoModeStatusStopped =>
+      'Errore segidaren ondoren gelditu da. Egiaztatu konexioa eta saiatu berriro.';
 }

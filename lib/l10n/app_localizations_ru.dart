@@ -495,4 +495,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get impactRetry => 'Повторить';
+
+  @override
+  String get autoModeTitle => 'Автоматический режим';
+
+  @override
+  String get autoModeSubtitle =>
+      'Вычисляет задачи одну за другой, пока приложение открыто, и не гасит экран.';
+
+  @override
+  String get autoModeOnlyCharging => 'Только во время зарядки';
+
+  @override
+  String get autoModeOnlyWifi => 'Только через Wi-Fi';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return 'Работает · задач за сессию: $count';
+  }
+
+  @override
+  String get autoModeStatusWaiting => 'Ожидание зарядки или Wi-Fi…';
+
+  @override
+  String get autoModeStatusStopped =>
+      'Остановлено после повторяющихся ошибок. Проверьте подключение и повторите попытку.';
 }

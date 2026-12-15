@@ -490,4 +490,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get impactRetry => 'إعادة المحاولة';
+
+  @override
+  String get autoModeTitle => 'الوضع التلقائي';
+
+  @override
+  String get autoModeSubtitle =>
+      'يحسب المهام واحدة تلو الأخرى أثناء فتح التطبيق ويُبقي الشاشة مضاءة.';
+
+  @override
+  String get autoModeOnlyCharging => 'أثناء الشحن فقط';
+
+  @override
+  String get autoModeOnlyWifi => 'عبر Wi-Fi فقط';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return 'قيد التشغيل · $count مهمة في هذه الجلسة';
+  }
+
+  @override
+  String get autoModeStatusWaiting => 'في انتظار الشاحن أو Wi-Fi…';
+
+  @override
+  String get autoModeStatusStopped =>
+      'توقّف بعد أخطاء متكررة. تحقّق من اتصالك وحاول مرة أخرى.';
 }

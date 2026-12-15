@@ -5,6 +5,8 @@ import 'dart:math' show min;
 
 import 'package:http/http.dart' as http;
 
+import 'chip_ndvi.dart'; // NDVI por chip (ecoclock-ndvi-chip/1)
+
 // ---------------------------------------------------------------------------
 // Configuración GBIF (equivalente a client/biodiversity.py)
 // ---------------------------------------------------------------------------
@@ -51,6 +53,12 @@ Future<Map<String, dynamic>> computeTaskOutput(
 
   if (type == 'biodiversity') {
     return _computeBiodiversity(payload);
+  }
+
+  // NDVI por chip (payload v2): cálculo real sobre `chip_data`. Si falta chip_data o
+  // algo no cuadra lanza ChipTaskException y la tarea NO se envía (la APK no lee COG).
+  if (type == 'ndvi' && payload['chip'] != null) {
+    return computeChipNdvi(payload);
   }
 
   // NDVI (default)

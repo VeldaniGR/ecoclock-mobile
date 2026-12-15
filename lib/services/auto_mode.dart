@@ -15,6 +15,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../models/api_models.dart';
 import 'api_service.dart';
 import 'worker.dart';
+import 'chip_ndvi.dart';
 
 enum AutoModeStatus { off, running, waiting, stopped }
 
@@ -160,7 +161,7 @@ class AutoModeController extends ChangeNotifier {
           await _sleep(_pauseBetweenTasks);
         } catch (e) {
           errors++;
-          _lastError = e is ApiException ? e.message : e.toString();
+          _lastError = e is ApiException ? e.message : (e is ChipTaskException ? e.message : e.toString());
           _notify();
           if (errors >= _maxConsecutiveErrors) {
             _enabled = false;

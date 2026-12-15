@@ -5,6 +5,7 @@ import '../../models/api_models.dart';
 import '../../services/api_service.dart';
 import '../widgets/json_view.dart';
 import '../services/worker.dart';
+import '../services/chip_ndvi.dart';
 import '../services/auto_mode.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/level_card.dart';
@@ -123,6 +124,14 @@ class _DashboardScreenState extends State<DashboardScreen>
     } on ApiException catch (e) {
       _taskError = e.message;
       _currentTask = null;
+    } on ChipTaskException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Tarea no resoluble en el móvil: ${e.message}'),
+          backgroundColor: Colors.orange,
+        ),
+      );
     } catch (e) {
       _taskError = 'Error inesperado: $e';
       _currentTask = null;

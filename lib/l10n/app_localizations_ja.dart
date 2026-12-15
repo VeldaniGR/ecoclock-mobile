@@ -487,4 +487,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get impactRetry => '再試行';
+
+  @override
+  String get autoModeTitle => '自動モード';
+
+  @override
+  String get autoModeSubtitle => 'アプリを開いている間、タスクを順番に計算し、画面をオンに保ちます。';
+
+  @override
+  String get autoModeOnlyCharging => '充電中のみ';
+
+  @override
+  String get autoModeOnlyWifi => 'Wi-Fi 接続時のみ';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return '実行中 · このセッションで $count 件のタスク';
+  }
+
+  @override
+  String get autoModeStatusWaiting => '充電器または Wi-Fi を待っています…';
+
+  @override
+  String get autoModeStatusStopped => 'エラーが続いたため停止しました。接続を確認してもう一度お試しください。';
 }

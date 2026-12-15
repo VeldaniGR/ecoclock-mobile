@@ -1006,6 +1006,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reintentar'**
   String get impactRetry;
+
+  /// No description provided for @autoModeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo automático'**
+  String get autoModeTitle;
+
+  /// No description provided for @autoModeSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Calcula tareas una tras otra mientras la app está abierta y mantiene la pantalla encendida.'**
+  String get autoModeSubtitle;
+
+  /// No description provided for @autoModeOnlyCharging.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo mientras se carga'**
+  String get autoModeOnlyCharging;
+
+  /// No description provided for @autoModeOnlyWifi.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo con Wi-Fi'**
+  String get autoModeOnlyWifi;
+
+  /// No description provided for @autoModeStatusRunning.
+  ///
+  /// In es, this message translates to:
+  /// **'En marcha · {count} tareas en esta sesión'**
+  String autoModeStatusRunning(int count);
+
+  /// No description provided for @autoModeStatusWaiting.
+  ///
+  /// In es, this message translates to:
+  /// **'Esperando cargador o Wi-Fi…'**
+  String get autoModeStatusWaiting;
+
+  /// No description provided for @autoModeStatusStopped.
+  ///
+  /// In es, this message translates to:
+  /// **'Detenido tras varios errores seguidos. Revisa tu conexión e inténtalo de nuevo.'**
+  String get autoModeStatusStopped;
 }
 
 class _AppLocalizationsDelegate

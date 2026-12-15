@@ -495,4 +495,29 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get impactRetry => 'Reintenta';
+
+  @override
+  String get autoModeTitle => 'Mode automàtic';
+
+  @override
+  String get autoModeSubtitle =>
+      'Calcula tasques una darrere l’altra mentre l’app és oberta i manté la pantalla encesa.';
+
+  @override
+  String get autoModeOnlyCharging => 'Només mentre es carrega';
+
+  @override
+  String get autoModeOnlyWifi => 'Només amb Wi-Fi';
+
+  @override
+  String autoModeStatusRunning(int count) {
+    return 'En marxa · $count tasques en aquesta sessió';
+  }
+
+  @override
+  String get autoModeStatusWaiting => 'Esperant carregador o Wi-Fi…';
+
+  @override
+  String get autoModeStatusStopped =>
+      'Aturat després de diversos errors seguits. Comprova la connexió i torna-ho a provar.';
 }
